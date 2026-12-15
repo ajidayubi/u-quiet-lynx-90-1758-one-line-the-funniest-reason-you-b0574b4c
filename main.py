@@ -46,9 +46,21 @@ LINE = (
     "during a housing crisis."
 )
 
-# The gate wants a single line of 1-200 UTF-8 characters, never blank.
-# Fail loudly here rather than write an entry the grader would reject.
-assert LINE.strip() and "\n" not in LINE and 1 <= len(LINE) <= 200
+def check_gate(line: str) -> None:
+    """Enforce the competition gate before anything is written.
+
+    The gate wants a single line of 1-200 UTF-8 characters, never
+    blank. Fail loudly here rather than write an entry the grader
+    would reject, and keep the checks explicit so a future edit to
+    LINE cannot silently break the entry.
+    """
+    assert line.strip(), "entry must not be blank"
+    assert "\n" not in line and "\r" not in line, "entry is one line"
+    assert 1 <= len(line) <= 200, f"entry is {len(line)} characters"
+    line.encode("utf-8")  # must be valid UTF-8 text
+
+
+check_gate(LINE)
 
 
 def main() -> None:
